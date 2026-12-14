@@ -2,10 +2,38 @@
 This chapter presents the Twin-64 firmware architecture overview and concepts 
 
 
+// ??? need a high level picture of the layers HW, PAL, SAL, OS, and APPS.
+
+\begin{figure}[H]
+\begin{center}
+\begin{tikzpicture}[scale=0.7, transform shape]
+        
+  	\draw[help lines, gray!70, dashed] (0,0) grid(18,16);
+	
+\end{tikzpicture}
+\end{center}
+\caption{xxx}
+% \label{fig:xxx}
+\end{figure}
 
 
 
 \unnumberedSection{PAL/SAL Address Space}
+
+
+\begin{figure}[H]
+\begin{center}
+\begin{tikzpicture}[scale=0.7, transform shape]
+        
+  	\draw[help lines, gray!70, dashed] (0,0) grid(18,8);
+	
+\end{tikzpicture}
+\end{center}
+\caption{xxx}
+% \label{fig:xxx}
+\end{figure}
+
+
 
 0xFF\_F000\_0000 - start of PAL code. Reset vector. 
 
@@ -17,19 +45,36 @@ This chapter presents the Twin-64 firmware architecture overview and concepts
 
 \unnumberedSection{PAL/SAL Calling Convention}
 
+// ??? show stack layout when a call is made...
+// ??? up to nn locations on calling param area, serve also as spill...
+
+\begin{figure}[H]
+\begin{center}
+\begin{tikzpicture}[scale=0.7, transform shape]
+        
+  	\draw[help lines, gray!70, dashed] (0,0) grid(18,16);
+	
+\end{tikzpicture}
+\end{center}
+\caption{xxx}
+% \label{fig:xxx}
+\end{figure}
+
+
+
 ARG0 - entry point number.
 
-ARG1, ARg2, ARG3 - arguments.
+ARG1, ARG2, ARG3 - arguments.
 
 All also function as RET0 to RET3.
 
 REGn - REGm - caller saves are used locally.
 
-PDC has perhaps a memory area in page zero to use as working memory.
+PAL has perhaps a memory area in page zero to use as working memory.
 
-PDC also needs a stack to run on -> in lower memory.
+PAL also needs a stack to run on -> in lower memory.
 
-PDC is called privileged, interrupts disabled, uncached.
+PAL is called privileged, interrupts disabled, uncached.
 
 
  

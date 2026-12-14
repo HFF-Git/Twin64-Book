@@ -127,7 +127,7 @@ The processor is a general-purpose CPU. The runtime model presented here represe
 \label{fig: Runtime Environment} 
 \end{figure}
 
-When a compiler or assembler generates code, the fundamental unit of work is the compilation unit. A compilation unit corresponds to a single invocation of the compiler or assembler. Although syntax varies by language, the source text is organized into modules. A module is an entity that contains constant declarations, type definitions, module-level global variables, and functions.
+When a compiler or assembler generates code, the fundamental unit of work is the compilation unit. A compilation unit corresponds to a single invocation of the compiler or assembler. Although syntax varies by language, the compilation result is organized into modules. A module is an entity that contains constant declarations, type definitions, module-level global variables, and functions.
 
 The task’s code region contains the program text of all modules used by the task. Once loaded, this region is immutable. The currently executing instruction is identified by the instruction address (IA).
 

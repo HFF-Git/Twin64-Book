@@ -18,7 +18,7 @@ Stack frames are aligned on a 16-byte boundary. A stack frame consists of four m
   	
   	% Rectangle dimensions
 	\def\width{6}
-	\def\leftofs{6}
+	\def\leftofs{7}
 	\def\rightofs{\leftofs + \width}
   	\def\middleofs{ \leftofs + \width / 2 }
   	\def\size{ 12 } 
@@ -55,9 +55,9 @@ Stack frames are aligned on a 16-byte boundary. A stack frame consists of four m
   	\node at ( \middleofs, 0.75 ) { Frame Marker};
   	
   	%Pointers
-  	\draw[->, thick] (\leftofs - 0.5, 0) -- (\leftofs, 0);
+  	\draw[->, thick] (\leftofs - 1, 0) -- (\leftofs, 0);
   	\node[anchor=west] at (0, 0) { Stack Pointer (SP) };
-  	\draw[->, thick] (\leftofs - 0.5, \size) -- (\leftofs, \size);
+  	\draw[->, thick] (\leftofs - 1, \size) -- (\leftofs, \size);
   	\node[anchor=west] at (0, 12) { Previous Stack Pointer (PSP) };
   	
   	% bracket

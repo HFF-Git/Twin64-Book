@@ -5,9 +5,22 @@ This chapter presents the Twin-64 processor abstraction layer....
 
 \unnumberedSection{Design Rationale}
 
+\unnumberedSection{PAL code area layout}
+
+first locations are RESET vector, PAL COMMAND vector, two reserved vectors.
+
+RESET vector is where a processor starts after reset.
+
+COMMAND vector is the entry point to PAL functions.
+
+
+
+\unnumberedSection{PAL Page Zero}
+
+// ??? page zero memory layout and setup ...
+
+
 \unnumberedSection{PAL Functions}
-
-
 
 
 PAL\_TOC - programatic reset
@@ -29,17 +42,8 @@ PAL\_PUT\_LINE - writes a line to console
 PAL\_CONSOLE - general entry point to console functions. ( getc, putc, flus, write line, read line, etc. )
 
 
-\unnumberedSection{PAL code area layout}
 
-first locations are RESET vector, PAL COMMAND vector, two reserved vectors.
-
-RESET vector is where a processor starts after reset.
-
-COMMAND vector is the entry point to PAL functions.
-
-
-
-\unnumberedSection{System startup}
+\unnumberedSection{System Startup}
 
 PAL plays a key role in startup.
 

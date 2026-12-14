@@ -224,7 +224,7 @@ Local calls may use \texttt{BV} to return, since the region portion of the addre
 
 \unnumberedSection{Linkage Table}
 
-The assembler or compiler generates the skeleton of the linkage table. The linkage table resides below the global data area. Entries are addressed using negative DP offsets.
+The assembler or compiler generates the skeleton of the linkage table. The linkage table resides below the global data area. Entries are addressed using negative DP offsets. The DP register always points at a page boundary. The linkage table is a read only structure after final fix up. 
 
 \begin{figure}[H] 
 \begin{center} 
@@ -366,7 +366,7 @@ A function label is a reference to a function which is resolved at calling time.
 
 There are many possible ways to organize modules and their external linkages. Classic CISC architectures provided simple call instructions that implicitly performed all the required steps such as address computation, access-rights checking, and memory references needed to resolve external linkages.
 
-RISC designs, in contrast, expose only simple branch and jump instructions and rely on explicit caller–-callee code sequences to implement calling conventions. Because compilers require a unified and predictable calling sequence, the additional work needed for external calls is typically done via import and export stubs.
+RISC designs, in contrast, expose only simple branch and jump instructions and rely on explicit caller-callee code sequences to implement calling conventions. Because compilers require a unified and predictable calling sequence, the additional work needed for external calls is typically done via import and export stubs.
 
 Twin-64 follows a similar model. External calls use an import stub, which is responsible for locating the target function and obtaining the external library’s DP value before issuing the external branch instruction. The caller saves its own DP value and restores it upon return.
 

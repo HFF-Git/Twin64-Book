@@ -155,22 +155,22 @@ The \textbf{hard physical address} range contains an I/O page for each I/O modul
   	% IOREG4
   	\draw[thick] (\leftofs, 11) -- (\rightofs, 11);
     \node[anchor = east] at ({\leftofs - 0.75}, {11 + 0.5}) { IOREG4 };
-    \node at ( \middleofs, {11 + 0.5}) { IO\_SPA\_ADR };
+    \node at ( \middleofs, {11 + 0.5}) { IO\_SPA\_ADR\_0 };
   
   	% IOREG5
   	\draw[thick] (\leftofs, 10) -- (\rightofs, 10);
   	\node[anchor = east] at ({\leftofs - 0.75}, {10 + 0.5}) { IOREG5 };
-  	\node at ( \middleofs, {10 + 0.5}) { IO\_RESERVED\_0 };
+  	\node at ( \middleofs, {10 + 0.5}) { IO\_SPA\_ADR\_1 };
   	
   	% IOREG6
   	\draw[thick] (\leftofs, 9) -- (\rightofs, 9);
   	\node[anchor = east] at ({\leftofs - 0.75}, {9 + 0.5}) { IOREG6 };
-  	\node at ( \middleofs, {9 + 0.5}) { IO\_RESERVED\_1 };
+  	\node at ( \middleofs, {9 + 0.5}) { IO\_RESERVED\_0 };
 
   	% IOREG7
   	\draw[thick] (\leftofs, 8) -- (\rightofs, 8);
   	\node[anchor = east] at ({\leftofs - 0.75}, {8 + 0.5}) { IOREG7 };  
-  	\node at ( \middleofs, {8 + 0.5}) { IO\_RESERVED\_2 };
+  	\node at ( \middleofs, {8 + 0.5}) { IO\_RESERVED\_1 };
 
 	% IOREG8
 	\node[anchor = east] at ({\leftofs - 0.75}, {7 + 0.5}) { IOREG8 };
@@ -279,39 +279,6 @@ For example, a terminal I/O controller has a hard physical page in the I/O addre
 
 The supervisor registers implements the architected set of registers for configuring and managing the I/O module. The \texttt{REG 0} to \texttt{REG 7} are implemented by each module. The following figure depicts the overall layout of the HPA page. The following table lists the architected registers for an I/O module. Access to these registers is always on a double word boundary.
 
-\begin{longtable}{@{}p{0.35\linewidth}p{0.5\linewidth}@{}}
-    \caption{Supervisor Register Set} \\
-    \toprule
-    \textbf{Reg} & \textbf{Purpose} \\
-    \midrule
-    \endfirsthead
-    \toprule
-    \textbf{Reg} & \textbf{Purpose} \\
-    \midrule
-    \endhead
-    \midrule
-    \multicolumn{2}{r}{\textit{Continued on next page}} \\
-    \midrule
-    \endfoot
-    \bottomrule
-    \endlastfoot
-    \textbf{IO\_STATUS} & I/O module status \\
-    \midrule
-    \textbf{IO\_COMMAND} & I/O module command \\
-    \midrule
-    \textbf{IO\_CONFIG} & I/O module configuration data \\
-    \midrule
-    \textbf{IO\_EIRR} & I/O module external interrupt request data \\
-    \midrule
-    \textbf{IO\_SPA\_ADR} & I/O module soft physical address range \\
-    \midrule
-    \textbf{IO\_SESERVED\_0} & reserved register for future use \\
-    \midrule
-    \textbf{IO\_RESERVED\_1} & reserved register for future use\\
-    \midrule
-    \textbf{IO\_RESERVED\_2} & reserved register for future use\\
-\end{longtable}
-
 \unnumberedSubsection{Status Register}
 
 \begin{center}
@@ -338,8 +305,8 @@ Room for specifying the HPA address of the target module to interrupt.
 
 \begin{center}
 \drawInstrFormatSixtyFour
-        {0, 2, 4, 6, 15, 16}
-        {version, subversion, SPA Size, 0, 0 }
+        {0, 2, 4, 6, 8, 10, 12, 15, 16}
+        {type, sub type, version, subversion, SPA Size 0, SPA Size 1, 0, 0 }
 \end{center}
 
 A read only register. SPA size is encoded to cover ranges up to 4GB. 
@@ -357,7 +324,7 @@ SPA is aligned to size.
         {EIRR Mask }
 \end{center}
 
-A bit for each module. When signaling an interrupt, this ...
+A bit for each module. When signaling an interrupt, the source module sets a bit in this register.
 
 \unnumberedSubsection{Soft Physical Address Registers}
 
@@ -369,6 +336,8 @@ A module is capable to specify two soft physical address ranges.
         {0, SPA page number, 0 }
 \end{center}
 
+aligned to a multiple of the SPA size ...
+
 \unnumberedSection{Interrupt Processing}
 
 A processor has two control registers. The external interrupt register and the external interrupt mask register. Both are ANDed and checked after each instruction execution. An I/O module can set a bit in the processor external interrupt request register. There are 64 interrupt groups in the EIRR control register. When not masked by the EIMR register, the interrupt is handled.
@@ -377,9 +346,11 @@ When an I/O operation is started, the command contains in addition to the comman
 
 \begin{center}
 \drawInstrFormatSixtyFour
-        {0, 1.5, 8, 16}
-        {EIR-Bit, ProcHpa, command data}
+        {0, 8, 14.5, 16}
+        {0, ProcHpa, EIR-Bit}
 \end{center}
+
+perhaps a flow chart how a module sets the bit in the target module ...
 
 
 \unnumberedSection{Design Rationale}
@@ -392,7 +363,11 @@ When an I/O operation is started, the command contains in addition to the comman
 
 ??? key requirement, is that all modules have a description on board in a ROM.
 
-??? PDC lives at the system level, literally as a ROM on the board ?
+??? PAL lives at the system level, literally as a ROM on the board ?
+
+??? SPA can represent memory in user and priv address range
+
+
 
 
 
